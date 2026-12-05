@@ -99,7 +99,7 @@ export component Transport inherits Rectangle {
             accessible-label: "Time " + root.timecode;
             color: Theme.ink;
             font-size: 12px;
-            font-family: "monospace";
+            font-family: Theme.mono;
             horizontal-alignment: right;
             vertical-alignment: center;
         }
@@ -175,7 +175,7 @@ export component Transport inherits Rectangle {
             accessible-label: "Length " + root.duration;
             color: Theme.faint;
             font-size: 12px;
-            font-family: "monospace";
+            font-family: Theme.mono;
             horizontal-alignment: left;
             vertical-alignment: center;
         }
@@ -191,7 +191,7 @@ export component Transport inherits Rectangle {
             visible: self.width <= parent.width;
             color: Theme.faint;
             font-size: 11px;
-            font-family: "monospace";
+            font-family: Theme.mono;
             vertical-alignment: center;
         }
         Text {
@@ -202,7 +202,7 @@ export component Transport inherits Rectangle {
             visible: !whole.visible && self.width <= parent.width;
             color: Theme.faint;
             font-size: 11px;
-            font-family: "monospace";
+            font-family: Theme.mono;
             vertical-alignment: center;
         }
 

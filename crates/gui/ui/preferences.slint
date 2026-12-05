@@ -185,7 +185,7 @@ export component PreferencesPanel inherits VerticalLayout {
                     text: root.zoom-text;
                     color: Theme.ink;
                     font-size: 12px;
-                    font-family: "monospace";
+                    font-family: Theme.mono;
                     horizontal-alignment: right;
                     vertical-alignment: center;
                     accessible-role: none;
@@ -329,7 +329,8 @@ export component Preferences inherits Window {
     icon: @image-url("../../../assets/interpolini.svg");
     background: Theme.rack;
     default-font-size: 12px;
-    width: 520px;
+    default-font-family: Theme.mono;
+    width: 560px;
     // the General tab with every row it can show
     height: 41px + 496px;
     FocusScope {

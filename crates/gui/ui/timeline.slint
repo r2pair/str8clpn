@@ -543,7 +543,7 @@ export component Timeline inherits Rectangle {
                     text: lane.name;
                     color: Theme.muted;
                     font-size: 11px;
-                    font-family: "monospace";
+                    font-family: Theme.mono;
                     vertical-alignment: center;
                     accessible-role: none;
                 }
@@ -622,7 +622,7 @@ export component Timeline inherits Rectangle {
                         text: lane.name;
                         color: lane.muted ? Theme.faint : Theme.muted;
                         font-size: 11px;
-                        font-family: "monospace";
+                        font-family: Theme.mono;
                         vertical-alignment: center;
                         accessible-role: none;
                     }
@@ -1200,7 +1200,7 @@ export component Timeline inherits Rectangle {
                                 text: clip.fade-in.to-fixed(abs(clip.fade-in * 10 - round(clip.fade-in * 10)) < 0.01 ? 1 : 2) + " s";
                                 color: Theme.ink;
                                 font-size: 10px;
-                                font-family: "monospace";
+                                font-family: Theme.mono;
                                 accessible-role: none;
                             }
                         }
@@ -1214,7 +1214,7 @@ export component Timeline inherits Rectangle {
                                 text: clip.fade-out.to-fixed(abs(clip.fade-out * 10 - round(clip.fade-out * 10)) < 0.01 ? 1 : 2) + " s";
                                 color: Theme.ink;
                                 font-size: 10px;
-                                font-family: "monospace";
+                                font-family: Theme.mono;
                                 accessible-role: none;
                             }
                         }
@@ -1321,7 +1321,7 @@ export component Timeline inherits Rectangle {
                         text: Clock.text(time);
                         color: Theme.faint;
                         font-size: 10px;
-                        font-family: "monospace";
+                        font-family: Theme.mono;
                         accessible-role: none;
                     }
                 }
@@ -1367,7 +1367,7 @@ export component Timeline inherits Rectangle {
                             text: Clock.text(time) + "." + floor(mod(time, 1) * 10);
                             color: Theme.ink;
                             font-size: 10px;
-                            font-family: "monospace";
+                            font-family: Theme.mono;
                             accessible-role: none;
                         }
                     }

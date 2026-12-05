@@ -1,4 +1,4 @@
-import { Button, Keyboard, Modal, Piece, Popups, Theme, Tip } from "widgets.slint";
+import { Action, Button, Keyboard, Modal, Piece, Popups, Theme, Tip } from "widgets.slint";
 import { Clip, Family, Ghost, Lane, Masks, Mode, Munch, Note, Prefs, Recent, Sections, Settings, Span } from "types.slint";
 import { Timeline } from "timeline.slint";
 import { Menu } from "menu.slint";
@@ -43,7 +43,7 @@ export component App inherits Window {
             root.deck = clamp(root.deck, 90px, max(90px, root.height - 220px));
         }
     }
-    in-out property <length> rail: 340px;
+    in-out property <length> rail: 380px;
     in-out property <length> deck;
     in-out property <Sections> sections: { interpolation: true, masking: true, blending: true, color: true, upscale: true, output: true };
     changed sections => {
@@ -293,6 +293,7 @@ export component App inherits Window {
     min-width: 1115px;
     min-height: 560px;
     default-font-size: 12px;
+    default-font-family: Theme.mono;
     forward-focus: keys;
 
     keys := FocusScope {
@@ -586,6 +587,7 @@ export component App inherits Window {
                     art: root.art;
                     light: root.light;
                     rendering: root.rendering;
+                    version: root.version;
                     open(url) => {
                         root.open(url);
                     }
@@ -629,8 +631,8 @@ export component App inherits Window {
                         mouse-cursor: row-resize;
                         moved => {
                             if self.pressed {
-                                // 42px is the transport bar and its line
-                                root.deck = clamp(root.height - (self.absolute-position.y + self.mouse-y) - 42px, 90px, max(90px, root.height - 220px));
+                                // 42px is the transport bar and its line, 25px is the status line and its border
+                                root.deck = clamp(root.height - (self.absolute-position.y + self.mouse-y) - 67px, 90px, max(90px, root.height - 220px));
                             }
                         }
                         pointer-event(event) => {
@@ -921,6 +923,53 @@ export component App inherits Window {
                 }
             }
         }
+        Rectangle {
+            height: 1px;
+            background: Theme.seam;
+        }
+        // the status line at the foot of the window
+        HorizontalLayout {
+            height: 24px;
+            padding-left: 12px;
+            padding-right: 12px;
+            spacing: 24px;
+            Text {
+                min-width: 0;
+                text: "status: " + (root.rendering ? "rendering " + round(root.progress * 100) + "%" : root.failed ? "failed" : "ready");
+                color: Theme.muted;
+                font-size: 11px;
+                vertical-alignment: center;
+            }
+            Text {
+                text: "clips: " + root.clips.length;
+                color: Theme.muted;
+                font-size: 11px;
+                vertical-alignment: center;
+            }
+            Text {
+                text: "mode: " + (root.mode == Mode.copy ? "lossless cut" : root.mode == Mode.munch ? "munch" : "render");
+                color: Theme.muted;
+                font-size: 11px;
+                vertical-alignment: center;
+            }
+            Rectangle {
+                horizontal-stretch: 1;
+            }
+            if root.update != "": Action {
+                text: "Update to \{root.update}";
+                accent: true;
+                clicked => {
+                    root.show-update();
+                }
+            }
+            Action {
+                text: root.copied ? "Copied" : "v" + root.version;
+                accessible: "Copy version details";
+                clicked => {
+                    root.copy-details();
+                }
+            }
+        }
         }
 
         if Tip.text != "": Rectangle {
@@ -957,7 +1006,7 @@ export component App inherits Window {
                             text: key;
                             color: Theme.ink;
                             font-size: 10px;
-                            font-family: "monospace";
+                            font-family: Theme.mono;
                         }
                     }
                 }

@@ -115,7 +115,7 @@ fn main() -> Result<(), slint::PlatformError> {
     let saved = std::fs::read_to_string(preferences()).unwrap_or_default();
     let value = |key: &str| saved.lines().find_map(|line| line.strip_prefix(key));
     settings::load_prefs(&ui, &saved);
-    let theme = value("theme: ").unwrap_or("interpolini");
+    let theme = value("theme: ").unwrap_or("str8clpn");
     ui.set_theme(theme.into());
     ui.set_light(value("light: ") == Some("yes"));
     ui.set_separate(value("separate: ") == Some("yes"));
@@ -139,7 +139,7 @@ fn main() -> Result<(), slint::PlatformError> {
     );
     ui.set_updates(value("updates: ") != Some("no"));
     let size = |key: &str| value(key).and_then(|size| size.parse::<f32>().ok());
-    ui.set_rail(size("rail: ").unwrap_or(340.0));
+    ui.set_rail(size("rail: ").unwrap_or(380.0));
     ui.set_deck(size("deck: ").unwrap_or(0.0));
     ui.set_volume(size("volume: ").unwrap_or(1.0).clamp(0.0, 1.0));
     if let Some(open) = value("sections: ") {

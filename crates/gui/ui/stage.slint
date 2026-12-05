@@ -82,6 +82,64 @@ component Tint inherits Rectangle {
     }
 }
 
+// a dashed outline, slint draws only solid borders
+component Dashed inherits Rectangle {
+    in property <color> line: Theme.seam;
+    property <length> dash: 6px;
+    property <length> gap: 4px;
+    property <int> across: ceil(root.width / (root.dash + root.gap));
+    property <int> down: ceil(root.height / (root.dash + root.gap));
+    for index in root.across: Rectangle {
+        x: index * (root.dash + root.gap);
+        y: 0;
+        width: min(root.dash, root.width - self.x);
+        height: 1px;
+        background: root.line;
+    }
+    for index in root.across: Rectangle {
+        x: index * (root.dash + root.gap);
+        y: root.height - 1px;
+        width: min(root.dash, root.width - self.x);
+        height: 1px;
+        background: root.line;
+    }
+    for index in root.down: Rectangle {
+        x: 0;
+        y: index * (root.dash + root.gap);
+        width: 1px;
+        height: min(root.dash, root.height - self.y);
+        background: root.line;
+    }
+    for index in root.down: Rectangle {
+        x: root.width - 1px;
+        y: index * (root.dash + root.gap);
+        width: 1px;
+        height: min(root.dash, root.height - self.y);
+        background: root.line;
+    }
+}
+
+// lines of ascii art in the terminal font, packed tight like a <pre>
+component Ascii inherits VerticalLayout {
+    in property <[string]> lines;
+    in property <length> size: 12px;
+    in property <color> color: Theme.ink;
+    alignment: start;
+    for line in root.lines: Text {
+        height: root.size * 1.32;
+        // a narrow place cuts the art instead of growing the window
+        min-width: 0px;
+        overflow: clip;
+        text: line;
+        color: root.color;
+        font-family: Theme.mono;
+        font-size: root.size;
+        wrap: no-wrap;
+        vertical-alignment: center;
+        accessible-role: none;
+    }
+}
+
 component Tag inherits Rectangle {
     in property <string> text;
     width: label.preferred-width + 12px;
@@ -91,7 +149,7 @@ component Tag inherits Rectangle {
         text: root.text;
         color: Theme.muted;
         font-size: 11px;
-        font-family: "monospace";
+        font-family: Theme.mono;
     }
 }
 
@@ -108,6 +166,7 @@ export component Stage inherits Rectangle {
     in property <[Piece]> art;
     in property <bool> light;
     in property <bool> rendering;
+    in property <string> version;
     in property <string> note;
     in property <Note> kind;
     in property <float> progress;
@@ -671,7 +730,7 @@ export component Stage inherits Rectangle {
         background: Theme.raised;
         border-width: 1px;
         border-color: Theme.seam;
-        border-radius: 8px;
+        border-radius: 0px;
         drop-shadow-blur: 12px;
         drop-shadow-offset-y: 2px;
         drop-shadow-color: black.with-alpha(0.4);
@@ -767,23 +826,145 @@ export component Stage inherits Rectangle {
         area: "start";
         light: root.light;
     }
+    // the start screen: the name in ascii, the drop area with its arrow, an empty timeline
     if root.clips.length == 0: VerticalLayout {
-        alignment: center;
+        padding: 20px;
         spacing: 14px;
-        Text {
-            text: "Drop clips here";
-            color: Theme.muted;
-            font-size: 16px;
-            horizontal-alignment: center;
+        Ascii {
+            lines: [
+                " ____   _____  ____    ___    ____  _      ____   _   _",
+                "/ ___| |_   _||  _ \\  ( _ )  / ___|| |    |  _ \\ | \\ | |",
+                "\\___ \\   | |  | |_) | / _ \\ | |    | |    | |_) ||  \\| |",
+                " ___) |  | |  |  _ < | (_) || |___ | |___ |  __/ | |\\  |",
+                "|____/   |_|  |_| \\_\\ \\___/  \\____||_____||_|    |_| \\_|",
+            ];
         }
-        HorizontalLayout {
-            alignment: center;
-            Button {
-                height: 30px;
-                text: "Add clips";
-                main: true;
+        Text {
+            text: "// cut · interpolate · blur ── build " + root.version;
+            color: Theme.muted;
+            font-size: 12px;
+        }
+        Rectangle {
+            vertical-stretch: 1;
+            min-height: 300px;
+            Dashed {
+                line: drop.has-hover ? Theme.muted : Theme.seam;
+            }
+            drop := TouchArea {
+                mouse-cursor: pointer;
                 clicked => {
                     root.add-clips();
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                spacing: 14px;
+                padding: 24px;
+                HorizontalLayout {
+                    alignment: center;
+                    Ascii {
+                        size: 14px;
+                        color: Theme.muted;
+                        lines: [
+                            "      |   |      ",
+                            "      |   |      ",
+                            "      |   |      ",
+                            "      |   |      ",
+                            "  ____|   |____  ",
+                            "  \\           /  ",
+                            "   \\         /   ",
+                            "    \\       /    ",
+                            "     \\     /     ",
+                            "      \\   /      ",
+                            "       \\ /       ",
+                            "        V        ",
+                        ];
+                    }
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    Text {
+                        text: "> DROP CLIPS HERE";
+                        color: Theme.ink;
+                        font-family: Theme.display;
+                        font-size: 34px;
+                        vertical-alignment: center;
+                    }
+                    // a blinking block cursor
+                    cursor := Rectangle {
+                        property <bool> on: true;
+                        y: (parent.height - self.height) / 2 + 4px;
+                        width: 14px;
+                        height: 26px;
+                        background: self.on ? Theme.ink : transparent;
+                        Timer {
+                            interval: 530ms;
+                            running: Theme.motion > 0;
+                            triggered => {
+                                cursor.on = !cursor.on;
+                            }
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    Button {
+                        height: 44px;
+                        least: 180px;
+                        text: "+ Add clips";
+                        clicked => {
+                            root.add-clips();
+                        }
+                    }
+                }
+            }
+        }
+        // the timeline that fills once there are clips
+        Rectangle {
+            height: 92px;
+            border-width: 1px;
+            border-color: Theme.seam;
+            clip: true;
+            VerticalLayout {
+                Rectangle {
+                    height: 26px;
+                    HorizontalLayout {
+                        padding-left: 10px;
+                        padding-right: 10px;
+                        spacing: 16px;
+                        Text {
+                            text: "┤ TIMELINE ├";
+                            color: Theme.ink;
+                            vertical-alignment: center;
+                        }
+                        Text {
+                            horizontal-stretch: 1;
+                            text: "00:00:00.000 / 00:00:00.000";
+                            color: Theme.muted;
+                            vertical-alignment: center;
+                        }
+                        Text {
+                            text: "no clips";
+                            color: Theme.muted;
+                            vertical-alignment: center;
+                        }
+                    }
+                    Rectangle {
+                        y: parent.height - 1px;
+                        height: 1px;
+                        background: Theme.seam;
+                    }
+                }
+                Ascii {
+                    padding-left: 10px;
+                    padding-top: 6px;
+                    size: 13px;
+                    color: Theme.muted;
+                    lines: [
+                        "V1 │░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░",
+                        "A1 │▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁",
+                        "   └┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴──",
+                    ];
                 }
             }
         }

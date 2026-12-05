@@ -73,7 +73,19 @@ static ART: [Art; 4] = [
     },
 ];
 
-pub const THEMES: [(&str, Palette, Option<Palette>); 12] = [
+pub const THEMES: [(&str, Palette, Option<Palette>); 13] = [
+    // STR8CLPN: pure black, white text, gray lines and labels, a chosen option is solid white
+    (
+        "str8clpn",
+        [
+            0x000000, 0x000000, 0x111111, 0x555555, 0xe8e8e8, 0x9a9a9a, 0x8a8a8a, 0xe8e8e8,
+            0xffffff,
+        ],
+        Some([
+            0xffffff, 0xffffff, 0xeeeeee, 0x8a8a8a, 0x111111, 0x555555, 0x666666, 0x111111,
+            0x000000,
+        ]),
+    ),
     (
         "interpolini",
         [
@@ -245,6 +257,14 @@ pub fn paint(theme: &Theme<'_>, name: &str, light: bool) {
     theme.set_faint(faint);
     theme.set_accent(accent);
     theme.set_ok(ok);
+    // black text on a light accent, white text on a dark one
+    let light_accent =
+        accent.red() as u32 * 299 + accent.green() as u32 * 587 + accent.blue() as u32 * 114
+            > 140_000;
+    theme.set_on_accent(match light_accent {
+        true => Color::from_rgb_u8(0, 0, 0),
+        false => Color::from_rgb_u8(255, 255, 255),
+    });
 }
 
 pub fn apply(ui: &App, name: &str, light: bool) {

@@ -27,7 +27,52 @@ component Curve inherits Rectangle {
         text: root.summary;
         color: Theme.faint;
         font-size: 11px;
-        font-family: "monospace";
+        font-family: Theme.mono;
+        accessible-role: none;
+    }
+}
+
+// an ascii progress bar: [████████░░░░░░░░░░░░] 42%  ·  rendering
+export component Meter inherits Rectangle {
+    in property <float> value;
+    in property <string> note;
+    property <length> cell: 7.2px;
+    property <string> tail: "] " + round(clamp(root.value, 0, 1) * 100) + "%  ·  " + root.note;
+    // the room that is left for the bar between the brackets
+    property <int> cells: max(4, floor((root.width - tail-text.preferred-width) / root.cell) - 1);
+    property <int> full: round(clamp(root.value, 0, 1) * root.cells);
+    accessible-role: progress-indicator;
+    accessible-label: "Render progress";
+    accessible-value: round(clamp(root.value, 0, 1) * 100);
+    accessible-value-minimum: 0;
+    accessible-value-maximum: 100;
+    Text {
+        x: 0;
+        text: "[";
+        color: Theme.muted;
+        font-family: Theme.mono;
+        font-size: 12px;
+        vertical-alignment: center;
+        accessible-role: none;
+    }
+    for index in root.cells: Text {
+        x: root.cell * (index + 1);
+        width: root.cell;
+        text: index < root.full ? "█" : "░";
+        color: index < root.full ? Theme.ink : Theme.seam;
+        font-family: Theme.mono;
+        font-size: 12px;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        accessible-role: none;
+    }
+    tail-text := Text {
+        x: root.cell * (root.cells + 1);
+        text: root.tail;
+        color: Theme.muted;
+        font-family: Theme.mono;
+        font-size: 12px;
+        vertical-alignment: center;
         accessible-role: none;
     }
 }
@@ -412,8 +457,9 @@ export component Panel inherits Rectangle {
     background: Theme.rack;
     VerticalLayout {
         HorizontalLayout {
-            height: 54px;
+            height: 56px;
             padding: 10px;
+            spacing: 6px;
             accessible-role: radio-group;
             accessible-label: "Mode";
             for name[index] in root.secret ? ["Render", "Lossless cut", "Munch"] : ["Render", "Lossless cut"]: Rectangle {
@@ -428,10 +474,10 @@ export component Panel inherits Rectangle {
                 accessible-action-default => {
                     touch.clicked();
                 }
+                // [ RENDER ] [ LOSSLESS CUT ], the mode in use is solid
                 border-width: 1px;
-                border-color: active ? Theme.accent : Theme.seam;
-                background: active ? Theme.ghost : touch.has-hover ? Theme.raised : transparent;
-                animate background, border-color { duration: Theme.quick; }
+                border-color: active || touch.has-hover ? Theme.accent : Theme.seam;
+                background: active ? Theme.accent : transparent;
                 Focus {
                     usable: !root.rendering;
                     activate => {
@@ -439,9 +485,10 @@ export component Panel inherits Rectangle {
                     }
                 }
                 Text {
-                    text: name;
-                    color: active ? Theme.ink : Theme.muted;
+                    text: "[ " + name.to-uppercase() + " ]";
+                    color: active ? Theme.on-accent : touch.has-hover ? Theme.ink : Theme.muted;
                     font-size: 13px;
+                    font-weight: active ? 700 : 400;
                     accessible-role: none;
                 }
                 touch := TouchArea {
@@ -473,9 +520,14 @@ export component Panel inherits Rectangle {
             }
             height: 42px;
             padding: 10px;
-            spacing: 10px;
+            spacing: 6px;
+            Label {
+                min-width: self.preferred-width;
+                text: "preset:";
+            }
             if !root.naming: Dropdown {
                 horizontal-stretch: 1;
+                min-width: 80px;
                 label: "Config";
                 options: root.configs;
                 value <=> root.config;
@@ -517,7 +569,7 @@ export component Panel inherits Rectangle {
                 }
             }
             Action {
-                text: root.done == "Deleted" ? "Deleted" : root.confirming ? "Delete?" : "Delete";
+                text: root.done == "Deleted" ? "Deleted" : root.confirming ? "Del?" : "Del";
                 accessible: root.confirming ? "Confirm delete config" : "Delete config";
                 accent: root.confirming;
                 clicked => {
@@ -976,7 +1028,7 @@ export component Panel inherits Rectangle {
                     }
                 }
                 if root.settings.engine == "svp": Row {
-                    label: "Half-size analysis";
+                    label: "Half-size";
                     Rectangle { }
                     VerticalLayout {
                         alignment: center;
@@ -1563,58 +1615,21 @@ export component Panel inherits Rectangle {
         VerticalLayout {
             padding: 10px;
             spacing: 8px;
-            Rectangle {
-                property <bool> ready: root.clips.length > 0;
-                height: 36px;
-                border-width: 1px;
-                border-color: ready ? Theme.accent : Theme.seam;
-                background: go.has-hover && ready && !root.rendering ? Theme.ghost : transparent;
-                accessible-role: button;
-                accessible-label: label.text;
-                accessible-enabled: ready;
-                accessible-action-default => {
-                    go.clicked();
-                }
-                Focus {
-                    usable: ready;
-                    activate => {
-                        go.clicked();
-                    }
-                }
-                Rectangle {
-                    x: 0;
-                    width: root.rendering ? root.progress * parent.width : 0;
-                    background: Theme.ghost;
-                    accessible-role: progress-indicator;
-                    accessible-label: "Render progress";
-                    accessible-value: round(root.progress * 100);
-                    accessible-value-minimum: 0;
-                    accessible-value-maximum: 100;
-                }
-                label := Text {
-                    text: root.rendering ? "Stop" : (root.copying || (root.configurable && root.lossless && (root.separate || root.videos < 2)) ? "Export" : "Render") + (root.videos > 1 && (root.separate || root.copying) ? " \{root.videos} clips" : "");
-                    color: ready ? Theme.ink : Theme.faint;
-                    font-size: 13px;
-                    accessible-role: none;
-                }
-                go := TouchArea {
-                    mouse-cursor: pointer;
-                    enabled: ready;
-                    clicked => {
-                        if root.rendering {
-                            root.cancel();
-                        } else {
-                            root.render();
-                        }
-                    }
-                }
+            // [████████░░░░░░░░░░░░] 42%
+            Meter {
+                height: 16px;
+                value: root.rendering ? root.progress : root.finished ? 1 : 0;
+                note: root.rendering ? "rendering" : root.finished ? "done" : root.failed ? "failed" : "idle";
             }
             HorizontalLayout {
                 height: root.finished ? 24px : 14px;
                 spacing: 12px;
-                if root.failed: Rectangle {
-                    width: 2px;
-                    background: Theme.accent;
+                if root.failed: Text {
+                    text: "!!";
+                    color: Theme.ink;
+                    font-weight: 700;
+                    font-size: 11px;
+                    vertical-alignment: center;
                 }
                 if root.finished: Text {
                     horizontal-stretch: 1;
@@ -1631,11 +1646,9 @@ export component Panel inherits Rectangle {
                     horizontal-stretch: root.finished ? 0 : 1;
                     min-width: 0;
                     text: root.status;
-                    color: root.failed ? Theme.ink : Theme.faint;
+                    color: root.failed ? Theme.ink : Theme.muted;
                     font-size: 11px;
                     vertical-alignment: center;
-                    // live numbers do not jitter in monospace
-                    font-family: root.rendering ? "monospace" : "";
                     overflow: elide;
                     accessible-role: text;
                     accessible-label: self.text;
@@ -1650,24 +1663,42 @@ export component Panel inherits Rectangle {
                     }
                 }
             }
-            HorizontalLayout {
-                height: 14px;
-                spacing: 12px;
-                Rectangle {
-                    horizontal-stretch: 1;
+            // >>> RENDER <<<, solid while it can start, an outline while a render runs
+            Rectangle {
+                property <bool> ready: root.clips.length > 0;
+                property <bool> solid: ready && !root.rendering;
+                height: 48px;
+                border-width: 1px;
+                border-color: ready ? Theme.accent : Theme.seam;
+                background: !self.solid ? (go.has-hover && ready ? Theme.ghost : transparent) : go.has-hover ? Theme.ink : Theme.accent;
+                accessible-role: button;
+                accessible-label: label.text;
+                accessible-enabled: ready;
+                accessible-action-default => {
+                    go.clicked();
                 }
-                if root.update != "": Action {
-                    text: "Update to \{root.update}";
-                    accent: true;
-                    clicked => {
-                        root.show-update();
+                Focus {
+                    usable: ready;
+                    activate => {
+                        go.clicked();
                     }
                 }
-                Action {
-                    text: root.copied ? "Copied" : root.version;
-                    accessible: "Copy version details";
+                label := Text {
+                    text: ">>> " + (root.rendering ? "Stop" : (root.copying || (root.configurable && root.lossless && (root.separate || root.videos < 2)) ? "Export" : "Render") + (root.videos > 1 && (root.separate || root.copying) ? " \{root.videos} clips" : "")).to-uppercase() + " <<<";
+                    color: parent.solid ? Theme.on-accent : ready ? Theme.ink : Theme.faint;
+                    font-size: 15px;
+                    font-weight: 700;
+                    accessible-role: none;
+                }
+                go := TouchArea {
+                    mouse-cursor: pointer;
+                    enabled: ready;
                     clicked => {
-                        root.copy-details();
+                        if root.rendering {
+                            root.cancel();
+                        } else {
+                            root.render();
+                        }
                     }
                 }
             }

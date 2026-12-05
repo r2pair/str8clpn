@@ -69,11 +69,29 @@ export component Menu inherits Rectangle {
         root.go(0);
     }
 
-    height: 26px;
-    background: Theme.rack;
+    height: 28px;
+    background: Theme.void;
     HorizontalLayout {
         alignment: start;
-        padding-left: 4px;
+        padding-left: 8px;
+        spacing: 6px;
+        // the name of the app, white on black like a selected line
+        VerticalLayout {
+            alignment: center;
+            padding-right: 8px;
+            Rectangle {
+                width: badge.preferred-width + 16px;
+                height: 18px;
+                background: Theme.accent;
+                badge := Text {
+                    text: "STR8CLPN";
+                    color: Theme.on-accent;
+                    font-size: 12px;
+                    font-weight: 700;
+                    accessible-role: none;
+                }
+            }
+        }
         MenuTitle {
             text: "File";
             open: file.is-open;
@@ -463,7 +481,7 @@ export component Menu inherits Rectangle {
                     }
                 }
                 MenuSeparator { }
-                for family in root.themes: MenuItem {
+                for family in root.themes: line := MenuItem {
                     min-width: 260px;
                     text: family.name;
                     toggle: true;
@@ -507,7 +525,7 @@ export component Menu inherits Rectangle {
                             }
                             kind-text := Text {
                                 text: family.labels[index];
-                                color: name == root.theme || kind.has-hover ? Theme.ink : Theme.faint;
+                                color: line.lit ? Theme.on-accent : name == root.theme || kind.has-hover ? Theme.ink : Theme.faint;
                                 font-weight: name == root.theme ? 700 : 400;
                                 font-size: 11px;
                                 vertical-alignment: center;

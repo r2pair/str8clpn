@@ -210,6 +210,9 @@ app() {
   crates "$stage/licenses/crates.txt"
   cp "$FFMPEG_DIR/LICENSE.txt" "$stage/licenses/ffmpeg.txt"
   cp crates/core/words/LICENSE "$stage/licenses/bip39.txt"
+  # the fonts of the str8clpn look are inside the program
+  cp crates/gui/ui/fonts/OFL-JetBrainsMono.txt "$stage/licenses/jetbrains-mono.txt"
+  cp crates/gui/ui/fonts/OFL-VT323.txt "$stage/licenses/vt323.txt"
   {
     echo "Commit: $(git rev-parse HEAD)"
     echo "Target: $target"
