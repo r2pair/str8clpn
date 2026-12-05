@@ -1,16 +1,16 @@
 [Setup]
-AppId=interpolini
-AppName=interpolini
+AppId=STR8CLPN
+AppName=STR8CLPN
 ; without a version, which the updater of the app cannot change
-AppVerName=interpolini
-AppPublisher=z1xus
-AppPublisherURL=https://github.com/Z1xus/interpolini
-AppMutex=interpolini
-DefaultDirName={localappdata}\Programs\interpolini
+AppVerName=STR8CLPN
+AppPublisher=r2pair
+AppPublisherURL=https://github.com/r2pair/STR8CLPN
+AppMutex=STR8CLPN
+DefaultDirName={localappdata}\Programs\STR8CLPN
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64os
 DisableProgramGroupPage=yes
-UninstallDisplayIcon={app}\interpolini.exe
+UninstallDisplayIcon={app}\STR8CLPN.exe
 SetupIconFile=..\assets\interpolini.ico
 WizardStyle=modern
 OutputDir={#output}
@@ -29,19 +29,19 @@ Name: desktop; Description: "Desktop shortcut"; Flags: unchecked
 Source: "{#output}\{#name}\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion touch
 
 [Icons]
-Name: "{userprograms}\interpolini"; Filename: "{app}\interpolini.exe"; Tasks: startmenu
-Name: "{usersendto}\interpolini"; Filename: "{app}\interpolini-cli.exe"; IconFilename: "{app}\interpolini.exe"; Tasks: sendto
-Name: "{usersendto}\interpolini GUI"; Filename: "{app}\interpolini.exe"; Tasks: sendto
-Name: "{userdesktop}\interpolini"; Filename: "{app}\interpolini.exe"; Tasks: desktop
+Name: "{userprograms}\STR8CLPN"; Filename: "{app}\STR8CLPN.exe"; Tasks: startmenu
+Name: "{usersendto}\STR8CLPN"; Filename: "{app}\STR8CLPN-cli.exe"; IconFilename: "{app}\STR8CLPN.exe"; Tasks: sendto
+Name: "{usersendto}\STR8CLPN GUI"; Filename: "{app}\STR8CLPN.exe"; Tasks: sendto
+Name: "{userdesktop}\STR8CLPN"; Filename: "{app}\STR8CLPN.exe"; Tasks: desktop
 
 [InstallDelete]
-Type: files; Name: "{userprograms}\interpolini.lnk"; Tasks: not startmenu
-Type: files; Name: "{usersendto}\interpolini.lnk"; Tasks: not sendto
-Type: files; Name: "{usersendto}\interpolini GUI.lnk"; Tasks: not sendto
-Type: files; Name: "{userdesktop}\interpolini.lnk"; Tasks: not desktop
+Type: files; Name: "{userprograms}\STR8CLPN.lnk"; Tasks: not startmenu
+Type: files; Name: "{usersendto}\STR8CLPN.lnk"; Tasks: not sendto
+Type: files; Name: "{usersendto}\STR8CLPN GUI.lnk"; Tasks: not sendto
+Type: files; Name: "{userdesktop}\STR8CLPN.lnk"; Tasks: not desktop
 
 [Run]
-Filename: "{app}\interpolini.exe"; Description: "{cm:LaunchProgram,interpolini}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\STR8CLPN.exe"; Description: "{cm:LaunchProgram,STR8CLPN}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
@@ -64,7 +64,7 @@ end;
 
 function NextButtonClick(CurPageID: Integer): Boolean;
 begin
-  Result := (CurPageID <> wpSelectDir) or FileExists(WizardDirValue + '\interpolini.exe') or Empty(WizardDirValue);
+  Result := (CurPageID <> wpSelectDir) or FileExists(WizardDirValue + '\STR8CLPN.exe') or Empty(WizardDirValue);
   if not Result then
     SuppressibleMsgBox('Choose an empty folder.', mbError, MB_OK, IDOK);
 end;

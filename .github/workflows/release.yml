@@ -114,7 +114,7 @@ jobs:
           badge=https://www.shieldcn.dev/badge
           query="variant=secondary&amp;size=sm&amp;logo=virustotal&amp;mode"
           while read -r name label; do
-            file=dist/interpolini-$name
+            file=dist/STR8CLPN-$name
             sum=$(sha256sum "$file" | cut -d' ' -f1)
             # files over 32 MB need a one-time upload url
             url=$(curl -fsS -H "x-apikey: $VT_API_KEY" https://www.virustotal.com/api/v3/files/upload_url | jq -r .data)

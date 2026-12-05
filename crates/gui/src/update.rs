@@ -14,16 +14,17 @@ use slint::{ComponentHandle, ModelRc, VecModel};
 use crate::components::{Outcome, Report, download, hex, present, restart, text};
 use crate::{App, Change, System, Theme, Update, services, themes};
 
-const RELEASES: &str = "https://github.com/Z1xus/interpolini/releases";
+// STR8CLPN updates come from its own releases, never from interpolini, which would replace it
+const RELEASES: &str = "https://github.com/r2pair/STR8CLPN/releases";
 const DAMAGED: &str = "The download is damaged. Try again.";
 const CURRENT: &str = env!("CARGO_PKG_VERSION");
 
 fn package() -> Option<&'static str> {
     match (std::env::consts::OS, std::env::consts::ARCH) {
-        ("linux", "x86_64") => Some("interpolini-linux-x86_64"),
-        ("windows", "x86_64") => Some("interpolini-windows-x86_64"),
-        ("macos", "aarch64") => Some("interpolini-macos-arm64"),
-        ("macos", "x86_64") => Some("interpolini-macos-x86_64"),
+        ("linux", "x86_64") => Some("STR8CLPN-linux-x86_64"),
+        ("windows", "x86_64") => Some("STR8CLPN-windows-x86_64"),
+        ("macos", "aarch64") => Some("STR8CLPN-macos-arm64"),
+        ("macos", "x86_64") => Some("STR8CLPN-macos-x86_64"),
         _ => None,
     }
 }
@@ -32,7 +33,7 @@ fn place(relative: &Path) -> Option<PathBuf> {
     let app = config::app_dir();
     if cfg!(target_os = "macos") {
         // the program is in Contents/MacOS of the bundle, which can have another name
-        let inside = relative.strip_prefix("interpolini.app").ok()?;
+        let inside = relative.strip_prefix("STR8CLPN.app").ok()?;
         return Some(app.ancestors().nth(2)?.join(inside));
     }
     Some(app.join(relative))
@@ -249,7 +250,7 @@ fn elevate(zip: &Path, sha: &str) -> Outcome {
         Ok(Some(3)) => Err(DAMAGED.into()),
         Ok(Some(4)) => Err("Couldn't install the update.".into()),
         Ok(_) => Err("Administrator permission is required.".into()),
-        Err(_) => Err("Move interpolini to a folder you own, then try again.".into()),
+        Err(_) => Err("Move STR8CLPN to a folder you own, then try again.".into()),
     }
 }
 
@@ -268,7 +269,7 @@ fn install(version: &str, report: Report, stop: &Cancel) -> Outcome {
         .and_then(|line| line.split_whitespace().next())
         .ok_or("This update has no download for this system.")?;
     // must not exist yet, all users can share the folder for temporary files
-    let folder = std::env::temp_dir().join(format!("interpolini-update-{}", std::process::id()));
+    let folder = std::env::temp_dir().join(format!("str8clpn-update-{}", std::process::id()));
     let _ = fs::remove_dir_all(&folder);
     fs::create_dir(&folder).map_err(text)?;
     let zip = folder.join(&file);

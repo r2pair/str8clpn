@@ -6,7 +6,7 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use interpolini_core::work::{self, Cancel};
 use interpolini_core::{Event, Fade, Job, Place, Setup, config, probe, run, sequence, sounds};
 
-const USAGE: &str = "usage: interpolini-cli [options] <clip>...
+const USAGE: &str = "usage: STR8CLPN-cli [options] <clip>...
 
   -c, --config <name|file>  use interpolini.<name>.ini, or any ini file
   -s, --set <setting>       change one setting, like -s blending.fps=120
@@ -17,8 +17,8 @@ const USAGE: &str = "usage: interpolini-cli [options] <clip>...
   -g, --global              ignore the configs in the folder of the clip
   -j, --json                print events as json lines
 
-settings are the same as in interpolini.ini, written as section.key=value:
-  interpolini-cli -s interpolation.fps=480 -s output.codec=hevc clip.mp4";
+settings are the same as in str8clpn.ini, written as section.key=value:
+  STR8CLPN-cli -s interpolation.fps=480 -s output.codec=hevc clip.mp4";
 
 fn quote(text: &str) -> String {
     let mut quoted = String::from('"');
@@ -272,7 +272,7 @@ fn render() -> ExitCode {
                 return ExitCode::SUCCESS;
             }
             "-V" | "--version" => {
-                println!("interpolini {}", env!("CARGO_PKG_VERSION"));
+                println!("STR8CLPN {}", env!("CARGO_PKG_VERSION"));
                 return ExitCode::SUCCESS;
             }
             _ => clips.push(PathBuf::from(argument)),

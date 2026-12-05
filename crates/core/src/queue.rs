@@ -56,8 +56,8 @@ fn target(job: &Job, extension: &str) -> PathBuf {
     }
     (1..)
         .map(|attempt| match attempt {
-            1 => named(format!("{stem} - interpolini.{extension}")),
-            _ => named(format!("{stem} - interpolini ({attempt}).{extension}")),
+            1 => named(format!("{stem} - STR8CLPN.{extension}")),
+            _ => named(format!("{stem} - STR8CLPN ({attempt}).{extension}")),
         })
         .find(|path| !path.exists())
         .unwrap_or_default()

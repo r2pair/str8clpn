@@ -78,7 +78,7 @@ pub fn set(window: &slint::Window) -> Option<()> {
 
     let directory = std::env::var_os("XDG_RUNTIME_DIR")?;
     let path =
-        std::path::Path::new(&directory).join(format!("interpolini-icon-{}", std::process::id()));
+        std::path::Path::new(&directory).join(format!("str8clpn-icon-{}", std::process::id()));
     let mut file = File::options()
         .read(true)
         .write(true)

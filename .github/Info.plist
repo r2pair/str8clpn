@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>interpolini</string>
+    <string>STR8CLPN</string>
     <key>CFBundleExecutable</key>
-    <string>interpolini</string>
+    <string>STR8CLPN</string>
     <key>CFBundleIdentifier</key>
-    <string>io.github.z1xus.interpolini</string>
+    <string>io.github.r2pair.str8clpn</string>
     <key>CFBundleIconFile</key>
     <string>interpolini</string>
     <key>CFBundlePackageType</key>

@@ -46,7 +46,7 @@ fn details(ui: &App, state: &Shared) -> impl FnOnce() -> String + Send + use<> {
     let (status, clip, log) = (ui.get_status(), ui.get_details(), ui.get_log());
     move || {
         let about = interpolini_core::about();
-        format!("interpolini {VERSION}\n{about}\nclip: {clip}\nstatus: {status}\n{log}\n{config}")
+        format!("STR8CLPN {VERSION}\n{about}\nclip: {clip}\nstatus: {status}\n{log}\n{config}")
     }
 }
 
@@ -68,7 +68,7 @@ fn main() -> Result<(), slint::PlatformError> {
         let _ = std::fs::write(&report, format!("{} {info}", env!("CARGO_PKG_VERSION")));
         previous(info);
     }));
-    let _ = slint::set_xdg_app_id("interpolini");
+    let _ = slint::set_xdg_app_id("str8clpn");
     let ui = App::new()?;
     let weak = ui.as_weak();
     ui.global::<Keyboard>().on_step(move |back| {

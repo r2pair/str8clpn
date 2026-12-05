@@ -22,23 +22,23 @@ inno_package=0362a383ed217d4c4239b5933866dd96d3eb2102737da92f80f6057a4b40df2f
 
 case "$target" in
   x86_64-unknown-linux-gnu)
-    name=interpolini-linux-x86_64
+    name=STR8CLPN-linux-x86_64
     svpflow_package=1dd56d20c7887a0e048ecc253e6a63f933989565885c263ef7ca1a573948d5bf
     precotti_package=c75700e5b66e5e48d862906dfa252e74eaad0693ab72f9583751265485f7f502
     exe='' prefix=lib suffix=.so
     ;;
   x86_64-pc-windows-msvc)
-    name=interpolini-windows-x86_64
+    name=STR8CLPN-windows-x86_64
     svpflow_package=18d57b2ff1df237dbb6fbf240acacfd12a889b0725c95e08f24b1261c7f3e339
     precotti_package=76945002fbb19b1af0ee65486bb3cff87b1edcbe07513d0b39dd1f6be0504cb0
     exe=.exe prefix='' suffix=.dll
     ;;
   aarch64-apple-darwin | x86_64-apple-darwin)
-    name=interpolini-macos-arm64
+    name=STR8CLPN-macos-arm64
     svpflow_package=bc2e7f0edea9a31f4c589ea13421e479f76bac3b5e95b485fba45dc6f17f3e5f
     precotti_package=b588ee792a9c28335d6fa523ba7b26370347d245448b6d90fdbff4b33c8a3641
     if [[ "$target" == x86_64-* ]]; then
-      name=interpolini-macos-x86_64
+      name=STR8CLPN-macos-x86_64
       svpflow_package=9cccf04522811365bac1299f8f5682559a2b4855b369a6dd7f45428aac0fe252
       precotti_package=b8959ef6eec7a4e3ea2415dde95f1c4e21ddbd87dbb81d6a7b851e8f4e845529
     fi
@@ -62,7 +62,7 @@ fi
 stage="$output/$name"
 bin="$stage"
 # on macos the app is a bundle, and all of its files are next to the program in it
-[[ "$target" == *-apple-darwin ]] && bin="$stage/interpolini.app/Contents/MacOS"
+[[ "$target" == *-apple-darwin ]] && bin="$stage/STR8CLPN.app/Contents/MacOS"
 mkdir -p "$work" "$bin" "$stage/licenses"
 git() { command git -c safe.directory="$root" "$@"; }
 sha() { sha256sum "$@" 2>/dev/null || shasum -a 256 "$@"; }
@@ -189,7 +189,7 @@ app() {
   precotti
   rustup target add "$target"
   "${build[@]}" --release --locked --target "$target"
-  cp "target/$target/release/interpolini$exe" "target/$target/release/interpolini-cli$exe" "$bin/"
+  cp "target/$target/release/STR8CLPN$exe" "target/$target/release/STR8CLPN-cli$exe" "$bin/"
   cp LICENSE "$stage/"
   if [[ "$target" == x86_64-pc-windows-msvc ]]; then
     cp "$FFMPEG_DIR/bin"/{avcodec,avformat,avutil,swscale,swresample}-*.dll "$bin/"
@@ -202,10 +202,10 @@ app() {
     done
   fi
   if [[ "$target" == *-apple-darwin ]]; then
-    mkdir -p "$stage/interpolini.app/Contents/Resources"
-    cp assets/interpolini.icns "$stage/interpolini.app/Contents/Resources/"
+    mkdir -p "$stage/STR8CLPN.app/Contents/Resources"
+    cp assets/interpolini.icns "$stage/STR8CLPN.app/Contents/Resources/"
     version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
-    sed "s/VERSION/$version/" .github/Info.plist > "$stage/interpolini.app/Contents/Info.plist"
+    sed "s/VERSION/$version/" .github/Info.plist > "$stage/STR8CLPN.app/Contents/Info.plist"
   fi
   crates "$stage/licenses/crates.txt"
   cp "$FFMPEG_DIR/LICENSE.txt" "$stage/licenses/ffmpeg.txt"

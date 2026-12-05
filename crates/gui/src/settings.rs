@@ -207,7 +207,7 @@ pub fn save(ui: &App, state: &Shared, name: Option<&str>) {
 }
 
 pub fn preferences() -> PathBuf {
-    config::app_dir().join("interpolini-app.ini")
+    config::app_dir().join("str8clpn-app.ini")
 }
 
 pub fn save_preferences(ui: &App) {

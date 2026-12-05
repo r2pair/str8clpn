@@ -86,8 +86,9 @@ pub const THEMES: [(&str, Palette, Option<Palette>); 13] = [
             0x000000,
         ]),
     ),
+    // the original look of interpolini
     (
-        "interpolini",
+        "classic",
         [
             0x0a0a0a, 0x131313, 0x1c1c1c, 0x2a2a2a, 0xececec, 0x9c9c9c, 0x8a8a8a, 0xe8483a,
             0x6fbf8b,

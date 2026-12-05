@@ -6,6 +6,10 @@ authors.workspace = true
 license.workspace = true
 publish.workspace = true
 
+[[bin]]
+name = "STR8CLPN-cli"
+path = "src/main.rs"
+
 [dependencies]
 ctrlc = { version = "3.5.2", features = ["termination"] }
 interpolini-core = { path = "../core" }

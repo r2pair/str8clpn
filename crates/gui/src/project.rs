@@ -450,7 +450,7 @@ fn store(ui: &App, shared: &Shared, path: PathBuf, then: Option<Then>) {
 }
 
 fn dialog() -> rfd::AsyncFileDialog {
-    rfd::AsyncFileDialog::new().add_filter("interpolini project", &[EXTENSION])
+    rfd::AsyncFileDialog::new().add_filter("STR8CLPN project", &[EXTENSION])
 }
 
 pub fn choose(ui: &App, shared: &Shared, then: Option<Then>) {

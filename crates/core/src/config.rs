@@ -4,7 +4,7 @@ use std::sync::OnceLock;
 
 use serde::Deserialize;
 
-const STEM: &str = "interpolini";
+const STEM: &str = "str8clpn";
 
 pub(crate) trait Value {
     fn read(&mut self, text: &str) -> bool;
@@ -798,7 +798,7 @@ pub fn mark() {
     unsafe extern "system" {
         fn CreateMutexW(security: *const u8, owned: i32, name: *const u16) -> *mut u8;
     }
-    let name: Vec<u16> = "interpolini\0".encode_utf16().collect();
+    let name: Vec<u16> = "STR8CLPN\0".encode_utf16().collect();
     unsafe { CreateMutexW(std::ptr::null(), 0, name.as_ptr()) };
 }
 
