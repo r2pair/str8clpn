@@ -135,7 +135,7 @@ export component App inherits Window {
     in-out property <string> scope: "all clips";
     in property <[Piece]> art;
     // the window has no frame, the menu bar is its title bar and the edges resize it
-    in-out property <bool> maximized;
+    in-out property <bool> is-maximized;
     callback drag-window();
     callback minimize-window();
     callback maximize-window();
@@ -486,7 +486,7 @@ export component App inherits Window {
 
         VerticalLayout {
         menu := Menu {
-            maximized: root.maximized;
+            maximized: root.is-maximized;
             drag-window => {
                 root.drag-window();
             }
@@ -1121,11 +1121,11 @@ export component App inherits Window {
         }
 
         // without a frame the window draws its own line around it, and its edges resize it
-        if !root.maximized: Rectangle {
+        if !root.is-maximized: Rectangle {
             border-width: 1px;
             border-color: Theme.seam;
         }
-        if !root.maximized: Rectangle {
+        if !root.is-maximized: Rectangle {
             property <length> edge: 5px;
             property <length> corner: 12px;
             Edge {

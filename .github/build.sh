@@ -191,6 +191,8 @@ app() {
   "${build[@]}" --release --locked --target "$target"
   cp "target/$target/release/STR8CLPN$exe" "target/$target/release/STR8CLPN-cli$exe" "$bin/"
   cp LICENSE "$stage/"
+  # STR8CLPN is a modified interpolini, the notice of that goes with every copy
+  cp NOTICE "$stage/"
   if [[ "$target" == x86_64-pc-windows-msvc ]]; then
     cp "$FFMPEG_DIR/bin"/{avcodec,avformat,avutil,swscale,swresample}-*.dll "$bin/"
   else

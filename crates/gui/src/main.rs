@@ -124,7 +124,7 @@ fn main() -> Result<(), slint::PlatformError> {
     ui.set_preview_off(value("preview: ") == Some("no"));
     if value("maximized: ") == Some("yes") {
         ui.window().set_maximized(true);
-        ui.set_maximized(true);
+        ui.set_is_maximized(true);
         // without a set size, slint shrinks the maximized window to its preferred size on show
         ui.window().set_size(slint::LogicalSize::new(1280.0, 760.0));
     }

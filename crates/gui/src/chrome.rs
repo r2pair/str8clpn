@@ -50,7 +50,7 @@ pub fn setup(ui: &App) {
         if let Some(ui) = weak.upgrade() {
             let maximized = !ui.window().is_maximized();
             ui.window().set_maximized(maximized);
-            ui.set_maximized(maximized);
+            ui.set_is_maximized(maximized);
         }
     });
 
@@ -66,8 +66,8 @@ pub fn setup(ui: &App) {
     ui.on_reshaped(move || {
         if let Some(ui) = weak.upgrade() {
             let maximized = ui.window().is_maximized();
-            if ui.get_maximized() != maximized {
-                ui.set_maximized(maximized);
+            if ui.get_is_maximized() != maximized {
+                ui.set_is_maximized(maximized);
             }
         }
     });
