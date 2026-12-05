@@ -27,7 +27,7 @@ export component Update inherits Window {
     default-font-family: Theme.mono;
     width: 420px;
     property <length> notes: min(notes.content-height, 220px);
-    height: 136px + (root.changes.length > 0 ? root.notes + 12px : 0px);
+    height: 152px + (root.changes.length > 0 ? root.notes + 12px : 0px);
     FocusScope {
         focus-on-click: false;
         key-pressed(event) => {
@@ -50,14 +50,20 @@ export component Update inherits Window {
                 VerticalLayout {
                     alignment: center;
                     spacing: 2px;
+                    // a new interpolini is out, STR8CLPN gets it with a new build of the fork
                     Text {
-                        text: "STR8CLPN \{root.version}";
+                        text: "interpolini \{root.version} is out";
                         color: Theme.ink;
                         font-size: 13px;
                     }
                     Text {
-                        text: "You have \{root.current}";
+                        text: "STR8CLPN is based on interpolini \{root.current}";
                         color: Theme.faint;
+                        font-size: 11px;
+                    }
+                    Text {
+                        text: "# a new STR8CLPN build is needed for these changes";
+                        color: Theme.muted;
                         font-size: 11px;
                     }
                 }
@@ -131,19 +137,13 @@ export component Update inherits Window {
             }
             HorizontalLayout {
                 alignment: end;
+                // install opens the interpolini release page, nothing is downloaded
                 act := Button {
                     height: 26px;
-                    text: root.busy ? "Cancel" : root.done ? "Restart" : root.note != "" ? "Try Again" : "Update";
-                    main: !root.busy;
-                    enabled: !root.busy || root.fraction < 1;
+                    text: "Open release page";
+                    main: true;
                     clicked => {
-                        if root.busy {
-                            root.cancel();
-                        } else if root.done {
-                            root.restart();
-                        } else {
-                            root.install();
-                        }
+                        root.install();
                     }
                 }
             }

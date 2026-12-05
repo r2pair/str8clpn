@@ -14,7 +14,11 @@ use slint::{ComponentHandle, ModelRc, VecModel};
 use crate::components::{Outcome, Report, download, hex, present, restart, text};
 use crate::{App, Change, System, Theme, Update, services, themes};
 
-// STR8CLPN updates come from its own releases, never from interpolini, which would replace it
+// STR8CLPN is built on interpolini, so a new interpolini release is what it looks for.
+// It only tells about it: the interpolini package would put interpolini over STR8CLPN,
+// so a new STR8CLPN has to be built from the new interpolini and published in the fork.
+const UPSTREAM: &str = "https://github.com/Z1xus/interpolini/releases";
+// the releases of the fork itself, which only the unused installer below would download
 const RELEASES: &str = "https://github.com/r2pair/STR8CLPN/releases";
 const DAMAGED: &str = "The download is damaged. Try again.";
 const CURRENT: &str = env!("CARGO_PKG_VERSION");
@@ -51,7 +55,7 @@ fn newest() -> Option<String> {
         .http_status_as_error(false)
         .timeout_global(Some(Duration::from_secs(10)))
         .build();
-    let page = format!("{RELEASES}/latest");
+    let page = format!("{UPSTREAM}/latest");
     let response = ureq::Agent::new_with_config(config)
         .get(&page)
         .call()
@@ -62,7 +66,7 @@ fn newest() -> Option<String> {
 }
 
 fn changelog(version: &str) -> Option<String> {
-    let response = small().get(format!("{RELEASES}/download/v{version}/CHANGELOG.md"));
+    let response = small().get(format!("{UPSTREAM}/download/v{version}/CHANGELOG.md"));
     response.call().ok()?.into_body().read_to_string().ok()
 }
 
@@ -254,6 +258,8 @@ fn elevate(zip: &Path, sha: &str) -> Outcome {
     }
 }
 
+// not used while updates come from interpolini, kept for when the fork publishes its own packages
+#[allow(dead_code)]
 fn install(version: &str, report: Report, stop: &Cancel) -> Outcome {
     let package = package().ok_or("This system can't update itself.")?;
     let base = format!("{RELEASES}/download/v{version}");
@@ -290,40 +296,12 @@ fn attach(ui: &App, window: &Update) {
         services::with(|services| services.update.cancel());
     });
 
-    let (weak, shown) = (ui.as_weak(), window.as_weak());
+    // a new interpolini is not installed over STR8CLPN, its release page opens instead
+    let weak = ui.as_weak();
     window.on_install(move || {
-        let (Some(ui), Some(window)) = (weak.upgrade(), shown.upgrade()) else {
-            return;
-        };
-        window.set_busy(true);
-        window.set_done(false);
-        window.set_note("".into());
-        window.set_progress("".into());
-        window.set_fraction(0.0);
-        let (version, weak, shown) = (ui.get_update().to_string(), weak.clone(), shown.clone());
-        services::with(|services| {
-            services.update.submit(move |stop| {
-                let told = shown.clone();
-                let report = move |done: f32, progress: String| {
-                    let _ = told.upgrade_in_event_loop(move |window| {
-                        window.set_fraction(done);
-                        window.set_progress(progress.into());
-                    });
-                };
-                let outcome = install(&version, &report, stop);
-                let _ = weak.upgrade_in_event_loop(move |ui| {
-                    let Some(window) = shown.upgrade() else {
-                        return;
-                    };
-                    window.set_busy(false);
-                    window.set_done(outcome.is_ok());
-                    window.set_note(outcome.err().unwrap_or_default().into());
-                    if window.get_done() && !ui.get_rendering() && !ui.get_unsaved() {
-                        restart(&ui);
-                    }
-                });
-            })
-        });
+        if let Some(ui) = weak.upgrade() {
+            services::open(&format!("{UPSTREAM}/tag/v{}", ui.get_update()));
+        }
     });
 
     let weak = ui.as_weak();
