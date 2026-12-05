@@ -1,6 +1,29 @@
 import { Focus, Icon, Icons, MenuHeading, MenuItem, MenuPanel, Keyboard, MenuPopup, MenuSeparator, MenuTitle, Popups, Theme } from "widgets.slint";
 import { Family, Clip, Recent } from "types.slint";
 
+// a button of the title bar, solid while pointed at
+component WindowButton inherits Rectangle {
+    in property <string> text;
+    in property <string> label;
+    callback clicked <=> touch.clicked;
+    width: 40px;
+    background: touch.has-hover ? Theme.accent : transparent;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => {
+        touch.clicked();
+    }
+    Text {
+        text: root.text;
+        color: touch.has-hover ? Theme.on-accent : Theme.muted;
+        font-size: 12px;
+        accessible-role: none;
+    }
+    touch := TouchArea {
+        mouse-cursor: pointer;
+    }
+}
+
 export component Menu inherits Rectangle {
     in property <[Clip]> clips;
     in property <bool> rendering;
@@ -15,6 +38,12 @@ export component Menu inherits Rectangle {
     in-out property <bool> separate;
     in property <bool> copying;
     in-out property <bool> preview-off;
+    // the menu bar is also the title bar of the window, which has no frame of its own
+    in property <bool> maximized;
+    callback drag-window();
+    callback minimize-window();
+    callback maximize-window();
+    callback close-window();
     callback switched();
     callback add-clips();
     callback remove-clip();
@@ -72,7 +101,6 @@ export component Menu inherits Rectangle {
     height: 28px;
     background: Theme.void;
     HorizontalLayout {
-        alignment: start;
         padding-left: 8px;
         spacing: 6px;
         // the name of the app, white on black like a selected line
@@ -596,6 +624,46 @@ export component Menu inherits Rectangle {
                     }
                 }
             }
+        }
+        // the empty part of the bar moves the window, a double click maximizes it
+        Rectangle {
+            horizontal-stretch: 1;
+            min-width: 40px;
+            TouchArea {
+                pointer-event(event) => {
+                    if event.button == PointerEventButton.left && event.kind == PointerEventKind.down {
+                        root.drag-window();
+                    }
+                }
+                double-clicked => {
+                    root.maximize-window();
+                }
+            }
+        }
+        // [_] [□] [x]
+        WindowButton {
+            text: "[_]";
+            label: "Minimize";
+            clicked => {
+                root.minimize-window();
+            }
+        }
+        WindowButton {
+            text: root.maximized ? "[▫]" : "[□]";
+            label: root.maximized ? "Restore" : "Maximize";
+            clicked => {
+                root.maximize-window();
+            }
+        }
+        WindowButton {
+            text: "[x]";
+            label: "Close";
+            clicked => {
+                root.close-window();
+            }
+        }
+        Rectangle {
+            width: 2px;
         }
     }
 }

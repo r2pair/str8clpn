@@ -14,6 +14,17 @@ export { Change, Code, Masks, Sheet, Preferences, ProjectSettings, Update }
 export { Mode, Note, Recent }
 export { Keyboard, Piece, System, Theme } from "widgets.slint";
 
+// a strip along an edge or a corner of the window that resizes it from that side
+component Edge inherits TouchArea {
+    in property <string> side;
+    callback resize(string);
+    pointer-event(event) => {
+        if event.button == PointerEventButton.left && event.kind == PointerEventKind.down {
+            root.resize(root.side);
+        }
+    }
+}
+
 export component App inherits Window {
     in-out property <[Clip]> clips;
     in-out property <int> selected: -1;
@@ -37,8 +48,10 @@ export component App inherits Window {
     // the panels stay in the window when it becomes smaller
     changed width => {
         root.rail = clamp(root.rail, 340px, max(340px, root.width - 770px));
+        root.reshaped();
     }
     changed height => {
+        root.reshaped();
         if root.deck > 0 {
             root.deck = clamp(root.deck, 90px, max(90px, root.height - 220px));
         }
@@ -121,6 +134,15 @@ export component App inherits Window {
     in-out property <bool> preview-off;
     in-out property <string> scope: "all clips";
     in property <[Piece]> art;
+    // the window has no frame, the menu bar is its title bar and the edges resize it
+    in-out property <bool> maximized;
+    callback drag-window();
+    callback minimize-window();
+    callback maximize-window();
+    callback close-window();
+    callback resize-window(string);
+    // the size changed, maybe from a snap of the system, so the maximized look follows
+    callback reshaped();
     in property <[Family]> themes;
     in-out property <string> theme;
     in-out property <bool> light;
@@ -288,6 +310,7 @@ export component App inherits Window {
     title: root.prefs.projects ? root.project-name + (root.modified ? " *" : "") + " - STR8CLPN" : "STR8CLPN";
     icon: @image-url("../../../assets/str8clpn.svg");
     background: Theme.void;
+    no-frame: true;
     preferred-width: 1280px;
     preferred-height: 760px;
     min-width: 1115px;
@@ -463,6 +486,19 @@ export component App inherits Window {
 
         VerticalLayout {
         menu := Menu {
+            maximized: root.maximized;
+            drag-window => {
+                root.drag-window();
+            }
+            minimize-window => {
+                root.minimize-window();
+            }
+            maximize-window => {
+                root.maximize-window();
+            }
+            close-window => {
+                root.close-window();
+            }
             ripple: root.prefs.ripple;
             clips: root.clips;
             rendering: root.rendering;
@@ -1080,6 +1116,104 @@ export component App inherits Window {
                             }
                         }
                     }
+                }
+            }
+        }
+
+        // without a frame the window draws its own line around it, and its edges resize it
+        if !root.maximized: Rectangle {
+            border-width: 1px;
+            border-color: Theme.seam;
+        }
+        if !root.maximized: Rectangle {
+            property <length> edge: 5px;
+            property <length> corner: 12px;
+            Edge {
+                x: corner;
+                y: 0;
+                width: parent.width - 2 * corner;
+                height: edge;
+                side: "n";
+                mouse-cursor: ns-resize;
+                resize(side) => {
+                    root.resize-window(side);
+                }
+            }
+            Edge {
+                x: corner;
+                y: parent.height - edge;
+                width: parent.width - 2 * corner;
+                height: edge;
+                side: "s";
+                mouse-cursor: ns-resize;
+                resize(side) => {
+                    root.resize-window(side);
+                }
+            }
+            Edge {
+                x: 0;
+                y: corner;
+                width: edge;
+                height: parent.height - 2 * corner;
+                side: "w";
+                mouse-cursor: ew-resize;
+                resize(side) => {
+                    root.resize-window(side);
+                }
+            }
+            Edge {
+                x: parent.width - edge;
+                y: corner;
+                width: edge;
+                height: parent.height - 2 * corner;
+                side: "e";
+                mouse-cursor: ew-resize;
+                resize(side) => {
+                    root.resize-window(side);
+                }
+            }
+            Edge {
+                x: 0;
+                y: 0;
+                width: corner;
+                height: corner;
+                side: "nw";
+                mouse-cursor: nwse-resize;
+                resize(side) => {
+                    root.resize-window(side);
+                }
+            }
+            Edge {
+                x: parent.width - corner;
+                y: 0;
+                width: corner;
+                height: corner;
+                side: "ne";
+                mouse-cursor: nesw-resize;
+                resize(side) => {
+                    root.resize-window(side);
+                }
+            }
+            Edge {
+                x: 0;
+                y: parent.height - corner;
+                width: corner;
+                height: corner;
+                side: "sw";
+                mouse-cursor: nesw-resize;
+                resize(side) => {
+                    root.resize-window(side);
+                }
+            }
+            Edge {
+                x: parent.width - corner;
+                y: parent.height - corner;
+                width: corner;
+                height: corner;
+                side: "se";
+                mouse-cursor: nwse-resize;
+                resize(side) => {
+                    root.resize-window(side);
                 }
             }
         }

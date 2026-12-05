@@ -1,5 +1,6 @@
 #![windows_subsystem = "windows"]
 
+mod chrome;
 mod clips;
 mod components;
 #[cfg(target_os = "linux")]
@@ -70,6 +71,7 @@ fn main() -> Result<(), slint::PlatformError> {
     }));
     let _ = slint::set_xdg_app_id("str8clpn");
     let ui = App::new()?;
+    chrome::setup(&ui);
     let weak = ui.as_weak();
     ui.global::<Keyboard>().on_step(move |back| {
         use slint::platform::{Key, WindowEvent};
@@ -122,6 +124,7 @@ fn main() -> Result<(), slint::PlatformError> {
     ui.set_preview_off(value("preview: ") == Some("no"));
     if value("maximized: ") == Some("yes") {
         ui.window().set_maximized(true);
+        ui.set_maximized(true);
         // without a set size, slint shrinks the maximized window to its preferred size on show
         ui.window().set_size(slint::LogicalSize::new(1280.0, 760.0));
     }
