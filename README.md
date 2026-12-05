@@ -1,3 +1,15 @@
+# STR8CLPN
+
+> **STR8CLPN is a modified version of [interpolini](https://github.com/Z1xus/interpolini) by Z1xus.**
+> Modified by r2pair on 2026-12-05: a black and white terminal look and the STR8CLPN name.
+> Everything that processes video is interpolini's work and is unchanged.
+> Original work Copyright (C) 2026 Z1xus. Both are licensed under GPL-3.0-or-later, see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+>
+> The programs are `STR8CLPN.exe` and `STR8CLPN-cli.exe`, and the config file is `str8clpn.ini`.
+> The rest of this page is the original interpolini README; its download links and documentation are for interpolini.
+
+---
+
 # <img src="assets/interpolini.svg" alt="" width="36" height="36" align="absmiddle"> interpolini
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.shieldcn.dev/github/downloads/Z1xus/interpolini.svg?variant=secondary&amp;size=xs&amp;mode=dark"><img alt="Total downloads" src="https://www.shieldcn.dev/github/downloads/Z1xus/interpolini.svg?variant=secondary&amp;size=xs&amp;mode=light"></picture>

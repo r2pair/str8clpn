@@ -5,7 +5,7 @@ members = ["crates/core", "crates/cli", "crates/gui"]
 [workspace.package]
 version = "0.1.36"
 edition = "2024"
-authors = ["z1xus"]
+authors = ["z1xus", "r2pair (STR8CLPN changes)"]
 license = "GPL-3.0-or-later"
 publish = false
 

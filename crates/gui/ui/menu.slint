@@ -579,6 +579,13 @@ export component Menu inherits Rectangle {
                         help.close();
                     }
                 }
+                MenuItem {
+                    text: "About STR8CLPN";
+                    clicked => {
+                        root.show-sheet("About STR8CLPN");
+                        help.close();
+                    }
+                }
                 MenuSeparator { }
                 MenuItem {
                     text: "Support interpolini (original app)";

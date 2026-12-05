@@ -227,8 +227,25 @@ fn main() -> Result<(), slint::PlatformError> {
             ("Move between controls", "Tab, Shift Tab"),
         ],
     ];
+    // STR8CLPN is a modified version of interpolini, GPL-3.0 section 5a asks for this notice
+    const ABOUT: [&[(&str, &str)]; 1] = [&[
+        ("STR8CLPN", ""),
+        ("Version", VERSION),
+        ("Modified by", "r2pair, 2026-12-05"),
+        ("Changes", "new look and name"),
+        ("Source", "github.com/r2pair/STR8CLPN"),
+        ("Based on interpolini", ""),
+        ("Original app", "interpolini by Z1xus"),
+        ("Copyright", "(C) 2026 Z1xus"),
+        ("Original source", "github.com/Z1xus/interpolini"),
+        ("License", ""),
+        ("Both are licensed under", "GPL-3.0-or-later"),
+        ("No warranty", "see LICENSE"),
+    ]];
     const CREDITS: [&[(&str, &str)]; 1] = [&[
-        ("interpolini", "GPL-3.0"),
+        ("interpolini by Z1xus", "GPL-3.0"),
+        ("STR8CLPN changes by r2pair", "GPL-3.0"),
+        ("JetBrains Mono, VT323 fonts", "OFL-1.1"),
         ("open-svpflow", "Apache-2.0"),
         ("FFmpeg, x264, x265", "GPL"),
         ("RIFE", "MIT"),
@@ -253,13 +270,14 @@ fn main() -> Result<(), slint::PlatformError> {
         let Some(sheet) = components::reuse(&mut made, || Sheet::new().ok()) else {
             return;
         };
-        let columns: &[&[(&str, &str)]] = if heading == "Credits" {
-            &CREDITS
-        } else {
-            &SHORTCUTS
+        let columns: &[&[(&str, &str)]] = match heading.as_str() {
+            "Credits" => &CREDITS,
+            "About STR8CLPN" => &ABOUT,
+            _ => &SHORTCUTS,
         };
         // slint sorts the row fields by name
-        let credits = heading == "Credits";
+        // the about and credits sheets show their right side as plain text, not as keys
+        let credits = heading == "Credits" || heading == "About STR8CLPN";
         let column = |lines: &[(&str, &str)]| {
             let row = |line: &(&str, &str)| {
                 let (text, keys) = *line;
@@ -280,6 +298,7 @@ fn main() -> Result<(), slint::PlatformError> {
         sheet.set_right(column(columns.get(1).copied().unwrap_or_default()));
         sheet.set_note(match heading.as_str() {
             "Credits" => "See the licenses folder for all license texts.".into(),
+            "About STR8CLPN" => "A modified version of interpolini. See NOTICE.".into(),
             _ => "".into(),
         });
         sheet.set_heading(heading);
