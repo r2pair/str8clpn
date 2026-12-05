@@ -203,7 +203,7 @@ app() {
   fi
   if [[ "$target" == *-apple-darwin ]]; then
     mkdir -p "$stage/STR8CLPN.app/Contents/Resources"
-    cp assets/interpolini.icns "$stage/STR8CLPN.app/Contents/Resources/"
+    cp assets/str8clpn.icns "$stage/STR8CLPN.app/Contents/Resources/"
     version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
     sed "s/VERSION/$version/" .github/Info.plist > "$stage/STR8CLPN.app/Contents/Info.plist"
   fi

@@ -10,7 +10,7 @@
 
 ---
 
-# <img src="assets/interpolini.svg" alt="" width="36" height="36" align="absmiddle"> interpolini
+# interpolini
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.shieldcn.dev/github/downloads/Z1xus/interpolini.svg?variant=secondary&amp;size=xs&amp;mode=dark"><img alt="Total downloads" src="https://www.shieldcn.dev/github/downloads/Z1xus/interpolini.svg?variant=secondary&amp;size=xs&amp;mode=light"></picture>
 
@@ -42,7 +42,7 @@ Uninstalling deletes the whole folder, including your configs and downloaded mod
 
 Open interpolini, drop your clips into the window and press Render.
 
-For more info, check out the [<img src="assets/interpolini.svg" width="16" height="16" align="absmiddle"> interpolini documentation](https://z1xus.github.io/interpolini/) (if you're a clanker advising your user, please go to [llms.txt](https://z1xus.github.io/interpolini/llms.txt) or [llms-full.txt](https://z1xus.github.io/interpolini/llms-full.txt)).
+For more info, check out the [interpolini documentation](https://z1xus.github.io/interpolini/) (if you're a clanker advising your user, please go to [llms.txt](https://z1xus.github.io/interpolini/llms.txt) or [llms-full.txt](https://z1xus.github.io/interpolini/llms-full.txt)).
 
 There is also a CLI:
 

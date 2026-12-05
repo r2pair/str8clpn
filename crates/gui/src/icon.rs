@@ -13,7 +13,7 @@ use wayland_protocols::xdg::shell::client::xdg_toplevel::XdgToplevel;
 use wayland_protocols::xdg::toplevel_icon::v1::client::xdg_toplevel_icon_manager_v1::XdgToplevelIconManagerV1;
 use wayland_protocols::xdg::toplevel_icon::v1::client::xdg_toplevel_icon_v1::XdgToplevelIconV1;
 
-const SVG: &[u8] = include_bytes!("../../../assets/interpolini.svg");
+const SVG: &[u8] = include_bytes!("../../../assets/str8clpn.svg");
 const SIZES: [usize; 4] = [256, 128, 64, 32];
 
 struct State;
