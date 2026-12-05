@@ -96,6 +96,11 @@ fn main() {
     if std::env::var("CARGO_CFG_TARGET_OS").is_ok_and(|system| system == "windows") {
         winresource::WindowsResource::new()
             .set_icon("../../assets/str8clpn.ico")
+            // without these Windows shows the package name, interpolini, in Task Manager and Properties
+            .set("ProductName", "STR8CLPN")
+            .set("FileDescription", "STR8CLPN")
+            .set("InternalName", "STR8CLPN")
+            .set("OriginalFilename", "STR8CLPN.exe")
             .compile()
             .expect("icon");
     }
