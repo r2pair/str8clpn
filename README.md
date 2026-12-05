@@ -8,6 +8,14 @@
 > The programs are `STR8CLPN.exe` and `STR8CLPN-cli.exe`, and the config file is `str8clpn.ini`.
 > The rest of this page is the original interpolini README; its download links and documentation are for interpolini.
 
+## Download STR8CLPN
+
+Portable, unzip and run: [Windows](https://github.com/r2pair/str8clpn/releases/latest/download/STR8CLPN-windows-x86_64.zip) · [macOS (Apple Silicon)](https://github.com/r2pair/str8clpn/releases/latest/download/STR8CLPN-macos-arm64.zip) · [macOS (Intel)](https://github.com/r2pair/str8clpn/releases/latest/download/STR8CLPN-macos-x86_64.zip) · [Linux](https://github.com/r2pair/str8clpn/releases/latest/download/STR8CLPN-linux-x86_64.zip)
+
+Or the [Windows installer](https://github.com/r2pair/str8clpn/releases/latest/download/STR8CLPN-windows-x86_64-setup.exe). All files and checksums are on the [releases page](https://github.com/r2pair/str8clpn/releases).
+
+The builds are not code signed, so Windows SmartScreen and macOS Gatekeeper may warn the first time you open them.
+
 ---
 
 # interpolini

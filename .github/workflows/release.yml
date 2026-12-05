@@ -110,6 +110,8 @@ jobs:
           VT_API_KEY: ${{ secrets.VT_API_KEY }}
         shell: bash
         run: |
+          # interpolini's VirusTotal key is not in the fork, without one the scan is skipped
+          if [[ -z "$VT_API_KEY" ]]; then : > scans.md; exit 0; fi
           printf '\n### Virus scans\n\n' > scans.md
           badge=https://www.shieldcn.dev/badge
           query="variant=secondary&amp;size=sm&amp;logo=virustotal&amp;mode"
@@ -140,11 +142,20 @@ jobs:
             source/CHANGELOG.md > notes.md
           notes=(--notes-file notes.md)
           [[ -z "$(tr -d '[:space:]' < notes.md)" ]] && notes+=(--generate-notes)
+          version=${GITHUB_REF_NAME#v}
+          printf 'STR8CLPN %s is a reskin of [interpolini](https://github.com/Z1xus/interpolini) %s by Z1xus, under GPL-3.0.\n\n' "$version" "$version" > full.md
+          if [[ -s notes.md ]]; then
+            printf '### interpolini %s changes\n\n' "$version" >> full.md
+            cat notes.md >> full.md
+          fi
+          mv full.md notes.md
           cat scans.md >> notes.md
           gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.exe dist/SHA256SUMS source/CHANGELOG.md \
-            --verify-tag --title "$GITHUB_REF_NAME" "${notes[@]}"
+            --verify-tag --title "STR8CLPN $version" "${notes[@]}"
   mirror:
     needs: release
+    # pushes to interpolini's Codeberg mirror, only the original repository runs it
+    if: github.repository == 'Z1xus/interpolini'
     uses: ./.github/workflows/mirror.yml
     with:
       tag: ${{ github.ref_name }}

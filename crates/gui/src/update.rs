@@ -300,7 +300,7 @@ fn attach(ui: &App, window: &Update) {
     let weak = ui.as_weak();
     window.on_install(move || {
         if let Some(ui) = weak.upgrade() {
-            services::open(&format!("{UPSTREAM}/tag/v{}", ui.get_update()));
+            services::open(format!("{UPSTREAM}/tag/v{}", ui.get_update()));
         }
     });
 

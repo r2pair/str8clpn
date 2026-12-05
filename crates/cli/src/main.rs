@@ -8,7 +8,7 @@ use interpolini_core::{Event, Fade, Job, Place, Setup, config, probe, run, seque
 
 const USAGE: &str = "usage: STR8CLPN-cli [options] <clip>...
 
-  -c, --config <name|file>  use interpolini.<name>.ini, or any ini file
+  -c, --config <name|file>  use str8clpn.<name>.ini, or any ini file
   -s, --set <setting>       change one setting, like -s blending.fps=120
       --from <seconds>      start of the part to render
       --to <seconds>        end of the part to render

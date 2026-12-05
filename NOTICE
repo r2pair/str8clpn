@@ -30,7 +30,8 @@ Changes made in STR8CLPN (2026-12-05)
   crates/gui/ui/fonts).
 - Renamed to STR8CLPN wherever a user sees it: window title, programs
   (STR8CLPN.exe, STR8CLPN-cli.exe), installer, file names and menus.
-- The updater checks the STR8CLPN releases instead of the interpolini ones.
+- The updater only tells when a new interpolini is out and opens its release
+  page. It downloads and installs nothing.
 - Help > About STR8CLPN shows this notice.
 
 The video processing, interpolation, blending, editing and every setting are
